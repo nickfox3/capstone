@@ -1,0 +1,234 @@
+@import url("https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap");
+
+/* scope everything so we can overrule site-wide styles safely */
+.admin-comics * { box-sizing: border-box; }
+
+/* theme */
+:root {
+  --ink: #141414;
+  --paper: #fff6d6;
+  --dot: rgba(0, 0, 0, 0.05);
+  --yellow: #ffd400;
+  --red: #ff3b3b;
+  --blue: #4b7bff;
+  --green: #3cc86b;
+}
+
+.admin-comics {
+  --bg:
+    radial-gradient(circle at 2px 2px, var(--dot) 2px, transparent 2.5px) 0 0/12px 12px,
+    radial-gradient(circle at 8px 8px, var(--dot) 1.8px, transparent 2.5px) 0 0/12px 12px;
+  background: var(--paper);
+  background-image: var(--bg);
+  min-height: 100vh;
+  padding: 28px clamp(16px, 4vw, 40px);
+  font-family: "Comic Neue", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--ink);
+}
+
+/* headline */
+.headline {
+  font-family: "Bangers", "Comic Neue", Impact, sans-serif;
+  font-size: clamp(34px, 5vw, 60px);
+  letter-spacing: 1px;
+  margin: 0 0 18px;
+  color: var(--ink);
+  text-shadow:
+    -2px 2px 0 #fff, 2px 2px 0 #fff,
+    2px -2px 0 #fff, -2px -2px 0 #fff,
+    6px 6px 0 var(--ink);
+  display: inline-block;
+  background: linear-gradient(90deg, #ffe66d 0, #ffd400 40%, #ffcb00 100%);
+  padding: 8px 18px;
+  border: 6px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.h2 {
+  font-family: "Bangers", "Comic Neue", Impact, sans-serif;
+  letter-spacing: .3px;
+  margin: 0 0 10px;
+}
+
+/* layout */
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(280px, 1.25fr) minmax(240px, 1fr);
+}
+@media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+
+/* panels */
+.panel {
+  background: #fff;
+  border: 6px solid var(--ink);
+  border-radius: 18px;
+  padding: clamp(14px, 2.6vw, 22px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+/* toolbar */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* FORCE override any global site input/button styles */
+.admin-comics .input,
+.admin-comics .panel input,
+.admin-comics .panel select,
+.admin-comics .panel textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 4px solid var(--ink) !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  font-size: 16px !important;
+  box-shadow: 4px 4px 0 var(--ink) !important;
+  width: 100%;
+}
+.admin-comics .panel textarea { resize: vertical; }
+.admin-comics input::placeholder,
+.admin-comics textarea::placeholder { color: #777 !important; }
+
+.admin-comics input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--blue);
+  margin-right: 6px;
+}
+
+/* buttons (scoped) */
+.admin-comics .btn {
+  font-family: "Bangers", "Comic Neue", Impact, sans-serif !important;
+  letter-spacing: .5px;
+  padding: 10px 18px !important;
+  border: 4px solid var(--ink) !important;
+  border-radius: 12px !important;
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--ink) !important;
+  transition: transform 80ms ease, box-shadow 80ms ease, filter 120ms ease;
+}
+.admin-comics .btn:hover { filter: brightness(1.03); }
+.admin-comics .btn:active { transform: translate(2px,2px); box-shadow: 3px 3px 0 var(--ink) !important; }
+.admin-comics .btn-primary { background: var(--yellow) !important; }
+.admin-comics .btn-secondary { background: var(--blue) !important; color:#fff !important; }
+.admin-comics .btn-danger { background: var(--red) !important; color:#fff !important; }
+.admin-comics .btn-success { background: var(--green) !important; color:#0f281a !important; }
+
+/* form grid */
+.comic-form { display: grid; gap: 12px; }
+.comic-form .row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.comic-form label { font-weight: 700; display: block; margin-bottom: 6px; }
+.comic-form .flags { align-items: center; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.comic-form .actions { display: flex; gap: 10px; margin-top: 6px; }
+
+/* preview / cards */
+.comic-card {
+  background: #fff;
+  border: 6px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+}
+.comic-card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-bottom: 6px solid var(--ink); }
+.img-fallback {
+  display: grid; place-items: center; height: 260px;
+  border-bottom: 6px solid var(--ink); background: #fafafa; color: #888; font-weight: 700;
+}
+.card-body { padding: 12px; display: grid; gap: 8px; }
+.title { font-family: "Bangers", "Comic Neue", Impact, sans-serif; font-size: 22px; }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag { background: var(--yellow); border: 3px solid var(--ink); border-radius: 999px; padding: 4px 10px; font-weight: 700; font-size: 12px; }
+.tag.blue { background: #cfe0ff; }
+
+/* table */
+.table {
+  width: 100%;
+  border-collapse: separate; border-spacing: 0;
+  font-size: 15px;
+  border: 5px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.table thead th {
+  background: #ffe66d; border-bottom: 5px solid var(--ink);
+  padding: 12px; text-align: left;
+  font-family: "Bangers", "Comic Neue", Impact, sans-serif; font-size: 18px;
+}
+.table td { padding: 12px; border-bottom: 3px solid var(--ink); vertical-align: top; }
+.table tbody tr:nth-child(odd) td { background: #fffdf0; }
+.table tr:last-child td { border-bottom: 0; }
+.table-cover { width: 56px; height: 74px; object-fit: cover; border: 3px solid var(--ink); border-radius: 6px; }
+
+/* small flourishes */
+.speech {
+  position: relative; background: #fff;
+  border: 6px solid var(--ink); border-radius: 18px;
+  padding: 12px 16px; box-shadow: 6px 6px 0 var(--ink);
+}
+.speech:after { content: ""; position: absolute; left: 18px; bottom: -18px; border: 10px solid transparent; border-top-color: var(--ink); }
+.speech:before { content: ""; position: absolute; left: 18px; bottom: -14px; border: 10px solid transparent; border-top-color: #fff; z-index: 1; }
+
+/* tiny wobble for primary button */
+@keyframes pow { 0%{transform:rotate(0) scale(1)} 35%{transform:rotate(-3deg) scale(1.03)} 70%{transform:rotate(3deg) scale(1.03)} 100%{transform:rotate(0) scale(1)} }
+.btn-primary:hover { animation: pow .2s ease-in-out; }
+
+/* image preview inside form */
+.cover-preview {
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  border: 4px solid var(--ink);
+  border-radius: 12px;
+}
+
+/* show a custom caret on the publisher <select> */
+.admin-comics .panel select {
+  background-image:
+    linear-gradient(transparent, transparent), /* keep existing bg */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20'%3E%3Cpath fill='%23141414' d='M5.5 7.5 10 12l4.5-4.5-1.4-1.4L10 9.2 6.9 6.1z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 12px center, right 12px center;
+  padding-right: 40px !important;
+}
+
+/* the small gray counter next to Description label */
+.admin-comics .muted {
+  color: #666;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* compact checkboxes row alignment */
+.admin-comics .comic-form .row > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+/* visually indicate errors if you add validation later */
+.admin-comics .input.error,
+.admin-comics .panel input.error,
+.admin-comics .panel select.error,
+.admin-comics .panel textarea.error {
+  border-color: #ff3b3b !important;
+  box-shadow: 4px 4px 0 var(--ink), inset 0 0 0 3px #ffd1d1 !important;
+}
+
+/* nicer disabled buttons while saving */
+.admin-comics .btn[disabled] {
+  opacity: .6;
+  cursor: not-allowed;
+  filter: grayscale(.1);
+}
+

@@ -1,0 +1,48 @@
+.login-inline-form {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(to right, #f7d51d, #ff6f61);
+  border-bottom: 4px solid #000;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  font-family: "Comic Sans MS", "Arial", sans-serif;
+}
+
+.login-inline-form input {
+  padding: 0.5rem 0.8rem;
+  border: 2px solid #000;
+  border-radius: 6px;
+  background-color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+  box-shadow: inset -2px -2px 0 #000;
+}
+
+.login-inline-form input::placeholder {
+  color: #555;
+  font-style: italic;
+}
+
+.login-inline-form button {
+  padding: 0.5rem 1rem;
+  background-color: #0099ff;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 3px solid #000;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #000;
+  transition: all 0.2s ease;
+}
+
+.login-inline-form button:hover {
+  background-color: #ff3131;
+  color: #fff200;
+  box-shadow: 4px 4px 0 #000;
+  transform: scale(1.05);
+}

@@ -1,0 +1,132 @@
+.detail-page {
+  min-height: 100vh;
+  background: linear-gradient(#fff6c9, #ffd873);
+  display: grid;
+  place-items: start center;
+  padding: 32px 16px 64px;
+}
+
+/* Centering shell and header link */
+.detail-shell {
+  width: 100%;
+  max-width: 1120px;
+}
+
+.detail-header {
+  margin: 0 0 12px 4px;
+}
+
+.detail-back {
+  color: #222;
+  text-decoration: none;
+  font-weight: 600;
+}
+.detail-back:hover { text-decoration: underline; }
+
+/* Main card */
+.detail-card {
+  background: #fff6db;
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.15);
+  padding: 24px;
+  border: 1px solid rgba(0,0,0,.08);
+}
+
+/* Grid: cover left, info right */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+}
+
+.detail-coverWrap {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.detail-cover {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  background: #fff;
+}
+
+/* Title and meta */
+.detail-info { padding-right: 8px; }
+
+.detail-title {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.05;
+  margin: 6px 0 14px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  color: #111;              /* <<< make title black */
+  text-shadow: none;        /* in case a global adds a light shadow */
+}
+/* Extra specificity to beat global h1 rules if needed */
+.detail-card .detail-title { color: #111 !important; }
+
+.detail-meta { margin: 6px 0 14px; }
+
+.meta-row {
+  display: flex;
+  gap: 10px;
+  margin: 4px 0;
+  align-items: baseline;
+}
+
+.meta-label {
+  font-weight: 800;
+  letter-spacing: .8px;
+  color: #111;
+}
+
+.meta-value { color: #222; }
+
+/* Description in uppercase like the screenshot */
+.detail-descBlock { margin-top: 10px; }
+.detail-desc {
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  line-height: 1.5;
+  color: #222;
+}
+
+/* Price row */
+.detail-priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.detail-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #111;
+}
+
+/* CTA button styled like the screenshot */
+.btn-cart {
+  margin-top: 18px;
+  background: #ffd400;
+  border: 3px solid #111;
+  color: #111;
+  font-weight: 800;
+  padding: 10px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .03s ease, box-shadow .15s ease;
+  box-shadow: 0 3px 0 #111, 0 10px 22px rgba(0,0,0,.12);
+}
+.btn-cart:hover { transform: translateY(-1px); }
+.btn-cart:active { transform: translateY(1px); box-shadow: 0 1px 0 #111; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-cover { max-width: 420px; margin: 0 auto; }
+}

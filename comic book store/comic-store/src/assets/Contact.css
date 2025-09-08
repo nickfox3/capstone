@@ -1,0 +1,155 @@
+/* Main wrapper for comic layout */
+.comic-panel-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fffbe6;
+  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
+  color: #111;
+}
+
+/* Comic panel style */
+.comic-panel {
+  background: #fdfdfd;
+  border: 5px solid black;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 6px 6px 0 #000;
+  transition: transform 0.2s;
+}
+
+.comic-panel:hover {
+  transform: translate(-2px, -2px);
+}
+
+.intro-panel {
+  grid-column: span 2;
+  text-align: center;
+}
+
+.intro-panel h1 {
+  font-size: 2rem;
+  color: #e74c3c;
+  text-shadow: 2px 2px #000;
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-column: span 1;
+  background-color: #fff;
+}
+
+.hero-img {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  border: 3px solid #000;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #000;
+  margin-bottom: 10px;
+}
+
+.caption {
+  font-style: italic;
+  font-size: 1rem;
+  text-align: center;
+  color: #333;
+  background: #ffe;
+  padding: 6px 12px;
+  border: 2px dashed #000;
+  border-radius: 8px;
+}
+
+/* Comic speech bubble style */
+.speech-bubble {
+  grid-column: span 1;
+  font-size: 1.1rem;
+  border-radius: 20px;
+  background: #fff9dc;
+  position: relative;
+  border: 4px solid #000;
+  padding: 20px;
+  box-shadow: 4px 4px 0 #000;
+  color: #222;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 40px;
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: black;
+}
+
+/* Contact form panel */
+.form-panel {
+  grid-column: span 2;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  color: #111;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px;
+  border: 2px solid #000;
+  border-radius: 6px;
+  font-size: 1rem;
+  background-color: #fffefc;
+  color: #222;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-form button {
+  align-self: flex-start;
+  padding: 10px 20px;
+  background: #ff4136;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: 3px solid #000;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #d9362c;
+}
+
+/* Store location panel */
+.location-panel {
+  grid-column: span 2;
+  background: #fefdd0;
+  color: #222;
+}
+
+.location-panel h2 {
+  margin-bottom: 10px;
+  color: #e67e22;
+  text-shadow: 1px 1px #000;
+}
+
+
